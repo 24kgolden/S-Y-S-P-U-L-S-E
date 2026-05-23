@@ -374,8 +374,4 @@ Construido con Java 21 · OSHI · Lanterna
 ---
 
 ## Topics
-
-> Etiquetas sugeridas para el repositorio en GitHub.  
-> Ve a **Settings → Topics** y añádelas una por una.
-
 `java` `java-21` `linux` `cli` `terminal` `tui` `system-monitor` `dashboard` `htop` `btop` `oshi` `lanterna` `cyberpunk` `real-time` `cpu-monitor` `memory-monitor` `process-monitor` `network-monitor` `maven` `open-source`
