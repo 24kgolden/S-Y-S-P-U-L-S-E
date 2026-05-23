@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Logback Configuration for SysPulse
+    
+    IMPORTANTE: En modo TUI los logs NO deben ir a stdout/stderr porque
+    contaminarían la interfaz de Lanterna. Por eso se redirigen a archivo.
+    Solo en modo DEBUG (variable de entorno SYSPULSE_DEBUG=true) se
+    habilita console logging.
+-->
+<configuration>
+
+    <!-- ==========================================
+         FILE APPENDER - Log principal a archivo
+         ========================================== -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${user.home}/.syspulse/logs/syspulse.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- Rotar logs diariamente, mantener 7 días -->
+            <fileNamePattern>${user.home}/.syspulse/logs/syspulse.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>50MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ==========================================
+         CONSOLE APPENDER - Solo para debug
+         ========================================== -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} [%thread] %highlight(%-5level) %cyan(%logger{20}) - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ==========================================
+         ROOT LOGGER
+         ========================================== -->
+    <root level="INFO">
+        <appender-ref ref="FILE"/>
+    </root>
+
+    <!-- Logger específico para módulos de SysPulse -->
+    <logger name="com.syspulse" level="DEBUG" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Logger para OSHI - verbose en debug -->
+    <logger name="oshi" level="WARN" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+</configuration>
